@@ -24,7 +24,7 @@ export const adminSettingsUpdateSchema = z
       .array(
         z.object({
           q: z.string().trim().max(120),
-          a: z.string().trim().max(400),
+          a: z.string().trim().max(1000),
         }),
       )
       .length(FAQ_COUNT, `Son ${FAQ_COUNT} preguntas, ni más ni menos.`),
