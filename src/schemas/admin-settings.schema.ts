@@ -2,15 +2,18 @@ import { z } from 'zod';
 
 const urlOrEmpty = z.string().trim().url('URL inválida.').or(z.literal(''));
 
+const whatsappOrEmpty = z
+  .string()
+  .trim()
+  .regex(/^\d{10,15}$/, 'El número va en formato internacional sin +, solo dígitos.')
+  .or(z.literal(''));
+
 export const FAQ_COUNT = 6;
 
 export const adminSettingsUpdateSchema = z
   .object({
-    whatsappNumber: z
-      .string()
-      .trim()
-      .regex(/^\d{10,15}$/, 'El número va en formato internacional sin +, solo dígitos.')
-      .or(z.literal('')),
+    whatsappNumber: whatsappOrEmpty,
+    whatsappSecondaryNumber: whatsappOrEmpty,
     hoursWeekday: z.string().trim().max(80),
     hoursSaturday: z.string().trim().max(80),
     announcement: z.string().trim().max(200),

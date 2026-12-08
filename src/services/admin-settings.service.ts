@@ -15,6 +15,7 @@ export async function getAdminSettings() {
 
   return {
     whatsappNumber: doc?.whatsappNumber ?? '',
+    whatsappSecondaryNumber: doc?.whatsappSecondaryNumber ?? '',
     hoursWeekday: doc?.hoursWeekday ?? DEFAULT_HOURS_WEEKDAY,
     hoursSaturday: doc?.hoursSaturday ?? DEFAULT_HOURS_SATURDAY,
     announcement: doc?.announcement ?? '',

@@ -1,5 +1,5 @@
 import { SiteSetting } from '../models/catalog.model.js';
-import { resolveWhatsapp } from '../lib/whatsapp.js';
+import { displayWhatsapp, isValidWhatsapp, resolveWhatsapp } from '../lib/whatsapp.js';
 
 // Valores por defecto: los del mockup aprobado. Vanessa los cambia desde el panel.
 export const DEFAULT_HOURS_WEEKDAY = '8:30 a. m. – 5:30 p. m.';
@@ -48,6 +48,11 @@ export type PublicSettings = {
   whatsappConfigured: boolean;
   /** wa.me de contacto general (no es una cotizacion, no requiere persistencia). */
   whatsappContactUrl: string | null;
+  /** El numero principal como lo lee una persona ("+57 316 254 2637"). */
+  whatsappDisplay: string | null;
+  /** Segunda linea opcional: solo contacto, las cotizaciones van al principal. */
+  whatsappSecondaryDisplay: string | null;
+  whatsappSecondaryUrl: string | null;
 };
 
 /** "8:30 a. m. – 5:30 p. m." -> "8:30 a. m. a 5:30 p. m.", para leerla dentro de una frase. */
@@ -67,8 +72,8 @@ export function effectiveFaqs(saved?: readonly { q?: string | null; a?: string |
 
 /**
  * Ajustes publicos del sitio para el home, la ficha y el pie de pagina. Lee SiteSetting si
- * existe y cae a valores por defecto. Nunca devuelve el numero de WhatsApp crudo: la URL
- * de cotizacion se arma en POST /api/quotes.
+ * existe y cae a valores por defecto. Los numeros de WhatsApp van formateados para mostrar y
+ * en enlaces de contacto; la URL de cotizacion se arma en POST /api/quotes.
  */
 export async function getPublicSettings(): Promise<PublicSettings> {
   const [doc, whatsapp] = await Promise.all([
@@ -76,6 +81,7 @@ export async function getPublicSettings(): Promise<PublicSettings> {
     resolveWhatsapp(),
   ]);
 
+  const secondary = doc?.whatsappSecondaryNumber?.trim();
   const hoursWeekday = doc?.hoursWeekday?.trim() || DEFAULT_HOURS_WEEKDAY;
   const hoursSaturday = doc?.hoursSaturday?.trim() || DEFAULT_HOURS_SATURDAY;
 
@@ -92,6 +98,11 @@ export async function getPublicSettings(): Promise<PublicSettings> {
     whatsappConfigured: Boolean(whatsapp.number),
     whatsappContactUrl: whatsapp.number
       ? `https://wa.me/${whatsapp.number}?text=${encodeURIComponent(CONTACT_TEXT)}`
+      : null,
+    whatsappDisplay: whatsapp.number ? displayWhatsapp(whatsapp.number) : null,
+    whatsappSecondaryDisplay: isValidWhatsapp(secondary) ? displayWhatsapp(secondary) : null,
+    whatsappSecondaryUrl: isValidWhatsapp(secondary)
+      ? `https://wa.me/${secondary}?text=${encodeURIComponent(CONTACT_TEXT)}`
       : null,
   };
 }

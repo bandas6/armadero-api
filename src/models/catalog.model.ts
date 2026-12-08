@@ -45,6 +45,8 @@ const siteSettingSchema = new Schema(
     // Internacional sin +, ej 573001234567. Opcional: si esta vacio, la API cae a
     // env.WHATSAPP_NUMBER (ver lib/whatsapp.ts). Cuando esta puesto, gana sobre el env.
     whatsappNumber: { type: String, trim: true },
+    // Segunda linea, solo para mostrar en el pie. Las cotizaciones siempre van al principal.
+    whatsappSecondaryNumber: { type: String, trim: true },
     // Horario en dos lineas (pie y hero) — la frase de la ficha se deriva de estas.
     hoursWeekday: { type: String, trim: true }, // ej. "8:30 a. m. – 5:30 p. m."
     hoursSaturday: { type: String, trim: true },
