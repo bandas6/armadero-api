@@ -13,7 +13,8 @@
     "create-admin": "tsx src/seed/create-admin.ts",
     "fotos:catalogo": "node scripts/preparar-catalogo-fotos.mjs \"../imagenes y documentos\"",
     "plantilla": "tsx src/seed/plantilla-catalogo.ts",
-    "importar": "tsx src/seed/importar-catalogo.ts"
+    "importar": "tsx src/seed/importar-catalogo.ts",
+    "ajustes-cliente": "tsx src/seed/ajustes-cliente.ts"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
